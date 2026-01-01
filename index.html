@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOW NURSERIES | Exclusive Produce & Flora</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- LUXURY THEME VARIABLES --- */
+        :root {
+            --primary: #0A2F23;     /* Midnight Green */
+            --gold: #C5A059;        /* Muted Gold */
+            --sand: #F5F1EA;        /* Warm Beige */
+            --white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--sand);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(245, 241, 234, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            text-decoration: none;
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            transition: var(--transition);
+        }
+        .logo:hover { background: var(--primary); color: var(--gold); }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-left: 30px;
+            cursor: pointer;
+            position: relative;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links button:hover { color: var(--gold); }
+        .cart-indicator { font-weight: 600; color: var(--gold); }
+
+        /* --- PAGE STRUCTURE --- */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: luxuryReveal 1s forwards;
+        }
+        .active-page { display: block; }
+
+        @keyframes luxuryReveal { to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(10, 47, 35, 0.4), rgba(10, 47, 35, 0.2)), 
+                        url('https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 { font-size: 5rem; color: var(--white); margin-bottom: 20px; font-weight: 400; letter-spacing: -1px; }
+        .hero p { font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 50px; border-top: 1px solid var(--gold); padding-top: 20px; }
+
+        .gold-btn {
+            padding: 15px 50px;
+            background-color: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        .gold-btn:hover { background-color: var(--gold); border-color: var(--gold); color: var(--primary); }
+
+        /* --- PRODUCTS GRID --- */
+        .container { max-width: 1400px; margin: 0 auto; padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 3.5rem; margin-bottom: 15px; }
+        .section-header span { color: var(--gold); font-style: italic; font-family: 'Cormorant Garamond'; font-size: 1.8rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 60px; }
+
+        .product-card { cursor: pointer; }
+        .img-wrap { height: 420px; overflow: hidden; background: #e0e0e0; position: relative; } 
+        
+        .img-wrap img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+        .product-card:hover .img-wrap img { transform: scale(1.05); }
+
+        .info-wrap { padding-top: 25px; display: flex; justify-content: space-between; align-items: flex-start;}
+        .p-name { font-size: 1.5rem; margin-bottom: 5px; font-weight: 600; }
+        .p-cat { color: var(--gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px;}
+        .p-price { font-family: 'Montserrat'; font-weight: 500;}
+
+        .add-link { display: inline-block; margin-top: 15px; font-size: 0.7rem; text-transform: uppercase; border-bottom: 1px solid var(--text-dark); cursor: pointer; padding-bottom: 3px; letter-spacing: 1px; }
+        .add-link:hover { color: var(--gold); border-color: var(--gold); }
+
+        /* --- HISTORY / ABOUT SECTION --- */
+        .history-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .history-text h3 { font-size: 3rem; line-height: 1.1; margin-bottom: 30px; }
+        .history-text p { font-size: 1.1rem; margin-bottom: 20px; color: #555; }
+        .highlight { color: var(--gold); font-style: italic; font-family: 'Cormorant Garamond'; font-size: 1.3rem; }
+        
+        /* --- CART --- */
+        .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 30px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .checkout-bar { background: var(--primary); color: var(--white); padding: 50px; margin-top: 50px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--primary); color: rgba(255,255,255,0.6); padding: 80px 5%; text-align: center; border-top: 5px solid var(--gold); margin-top: 100px;}
+
+        /* --- CUSTOM TOAST NOTIFICATION (THE NEW PART) --- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary); /* Midnight Green Background */
+            color: var(--gold);         /* Gold Text */
+            padding: 15px 30px;
+            border-left: 5px solid var(--gold); /* Gold Accent Line */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateX(200%); /* Start hidden off-screen */
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy slide effect */
+            z-index: 2000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+        }
+        .toast.show { transform: translateX(0); } /* This class brings it on screen */
+        .toast i { font-size: 1.2rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .logo { font-size: 1.2rem; }
+            .grid { grid-template-columns: 1fr; }
+            .history-layout { grid-template-columns: 1fr; gap: 40px; }
+            .checkout-bar { flex-direction: column; gap: 30px; text-align: center; }
+            .toast { left: 20px; right: 20px; bottom: 20px; min-width: auto; } /* Full width on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-notification" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Item added successfully</span>
+    </div>
+
+    <nav>
+        <a href="#" class="logo" onclick="showPage('home')">MOW NURSERIES</a>
+        <div class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('history')">Our Story</button>
+            <button onclick="showPage('shop')">Collection</button>
+            <button onclick="showPage('cart')">Basket <span class="cart-indicator" id="cart-count">0</span></button>
+        </div>
+    </nav>
+
+    <div id="home" class="page-section active-page">
+        <div class="hero">
+            <h1>Cultivating Excellence</h1>
+            <p>Premium Avocados & Elite Seedlings</p>
+            <button class="gold-btn" onclick="showPage('shop')">View Collection</button>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <h2>The Curated Selection</h2>
+                <span>Hand-picked for the discerning agriculturist</span>
+            </div>
+            
+            <div class="grid">
+                <div class="product-card" onclick="showPage('shop')">
+                    <div class="img-wrap"><img src="https://images.pexels.com/photos/557659/pexels-photo-557659.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Avocado"></div>
+                    <div class="info-wrap">
+                        <div>
+                            <div class="p-cat">Signature Fruit</div>
+                            <div class="p-name">Royal Hass</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showPage('shop')">
+                    <div class="img-wrap"><img src="https://images.pexels.com/photos/257360/pexels-photo-257360.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kale"></div>
+                    <div class="info-wrap">
+                        <div>
+                            <div class="p-cat">Leafy Greens</div>
+                            <div class="p-name">Imperial Kale</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" onclick="showPage('shop')">
+                    <div class="img-wrap"><img src="https://images.pexels.com/photos/53588/tomatoes-vegetables-food-frisch-53588.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hoho/Veg"></div>
+                    <div class="info-wrap">
+                        <div>
+                            <div class="p-cat">Vegetable</div>
+                            <div class="p-name">Golden Hoho</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="history" class="page-section">
+        <div class="container">
+            <div class="history-layout">
+                <div class="img-wrap" style="height: 600px;">
+                    <img src="https://images.pexels.com/photos/2804327/pexels-photo-2804327.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Farmer Hands">
+                </div>
+                <div class="history-text">
+                    <div class="p-cat">Est. 2024</div>
+                    <h3>Rooted in a Legacy of Growth.</h3>
+                    <p>
+                        MOW Nurseries was born from a singular vision: to bridge the gap between traditional farming and modern agricultural excellence. 
+                        Situated in the heart of Kenya's most fertile lands, we recognized that the key to a bountiful harvest lies not just in the soil, but in the genetics of the seed.
+                    </p>
+                    <p>
+                        What started as a passion project has blossomed into a premium nursery serving elite farmers across the region. We specialize in high-yield Hass avocados grafted for export quality, and F1 vegetable seedlings engineered for disease resistance and flavor.
+                    </p>
+                    <p class="highlight">
+                        "We do not just sell seedlings; we sell the promise of tomorrow's harvest."
+                    </p>
+                    <button class="gold-btn" style="border-color:var(--primary); color:var(--primary); margin-top:20px;" onclick="showPage('shop')">Explore Our Produce</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shop" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Nursery Collection</h2>
+                <span>Select your harvest</span>
+            </div>
+            <div class="grid" id="shop-container"></div>
+        </div>
+    </div>
+
+    <div id="cart" class="page-section">
+        <div class="container">
+            <div class="section-header"><h2>Your Basket</h2></div>
+            <div id="cart-items"><p style="text-align:center; color:#999;">Your basket awaits your selection.</p></div>
+            
+            <div id="cart-footer" style="display:none;">
+                <div class="checkout-bar">
+                    <div>
+                        <div style="font-size:0.8rem; opacity:0.8; letter-spacing: 2px;">ESTIMATED TOTAL</div>
+                        <div style="font-size:2.5rem; font-family:'Cormorant Garamond';">KES <span id="total-price">0</span></div>
+                    </div>
+                    <button class="gold-btn" style="background:var(--gold); border-color:var(--gold); color:var(--primary); font-weight:600;" onclick="checkoutWhatsApp()">Confirm Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h3>MOW NURSERIES</h3>
+        <p style="margin-bottom: 20px;">NAIROBI • KIAMBU • RIFT VALLEY</p>
+        <p style="font-size: 0.9rem; color: var(--gold);">Call / WhatsApp: 0726 700 315</p>
+    </footer>
+
+    <script>
+        // DATA
+        const products = [
+            { id: 1, name: "Royal Hass Avocado", category: "Export Grade", price: 200, unit: "Kg", img: "https://images.pexels.com/photos/557659/pexels-photo-557659.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 2, name: "Cream Fuerte Avocado", category: "Local Favorite", price: 180, unit: "Kg", img: "https://images.pexels.com/photos/2228553/pexels-photo-2228553.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 3, name: "Emerald Cabbage F1", category: "Seedling Tray", price: 2, unit: "Stem", img: "https://images.pexels.com/photos/134877/pexels-photo-134877.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 4, name: "Artisan Kale (Sukuma)", category: "Seedling Tray", price: 2, unit: "Stem", img: "https://images.pexels.com/photos/257360/pexels-photo-257360.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 5, name: "Velvet Spinach", category: "Seedling Tray", price: 3, unit: "Stem", img: "https://images.pexels.com/photos/2325843/pexels-photo-2325843.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 6, name: "Golden Hoho", category: "Seedling Tray", price: 5, unit: "Stem", img: "https://images.pexels.com/photos/53588/tomatoes-vegetables-food-frisch-53588.jpeg?auto=compress&cs=tinysrgb&w=600" }
+        ];
+
+        let cart = [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+            window.scrollTo(0,0);
+            if(pageId === 'cart') renderCart();
+        }
+
+        const shopContainer = document.getElementById('shop-container');
+        products.forEach(p => {
+            shopContainer.innerHTML += `
+                <div class="product-card">
+                    <div class="img-wrap"><img src="${p.img}" alt="${p.name}"></div>
+                    <div class="info-wrap">
+                        <div>
+                            <div class="p-cat">${p.category}</div>
+                            <h3 class="p-name">${p.name}</h3>
+                            <div class="p-price">KES ${p.price} / ${p.unit}</div>
+                        </div>
+                         <div class="add-link" onclick="addToCart(${p.id})">+ ADD</div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- NEW TOAST FUNCTION ---
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgSpan = document.getElementById('toast-msg');
+            
+            // Set message
+            msgSpan.innerText = message;
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // CALL THE NEW NOTIFICATION INSTEAD OF ALERT
+            showToast(product.name + " added to basket");
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#999; padding:50px;">Your basket is empty.</p>';
+                footer.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            let html = '';
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-row">
+                        <div style="display:flex; align-items:center; gap: 20px;">
+                            <img src="${item.img}" style="width:80px; height:80px; object-fit:cover;">
+                            <div>
+                                <h3 style="font-size:1.2rem;">${item.name}</h3>
+                                <div style="color:var(--gold); font-size:0.8rem;">${item.category}</div>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:500;">KES ${item.price}</div>
+                            <button onclick="removeItem(${index})" style="color:red; border:none; background:none; cursor:pointer; font-size:0.7rem; margin-top:5px; text-transform:uppercase; letter-spacing:1px;">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            document.getElementById('total-price').innerText = total;
+            footer.style.display = 'flex';
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+        }
+
+        function checkoutWhatsApp() {
+            let total = 0;
+            let message = "Greetings MOW NURSERIES, I wish to acquire:%0A%0A";
+            cart.forEach(item => { message += "• " + item.name + " (" + item.price + ")%0A"; total += item.price; });
+            message += "%0A*Total: KES " + total + "*";
+            
+            const phoneNumber = "254726700315"; 
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
